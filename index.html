@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AI Video Studio</title>
+<style>
+:root{--bg:#0d1017;--panel:#171c27;--panel2:#202737;--line:#30394b;--txt:#f4f6fb;--muted:#aab3c4;--cyan:#70d9e8;--gold:#f2c66d;--green:#8bd6a4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#24364a 0,transparent 34%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;max-width:900px;margin:auto}h1{font-size:25px;margin:0 0 5px;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px}
+main{max-width:900px;margin:auto;padding:8px 14px 40px;display:grid;gap:13px}
+.card{background:linear-gradient(145deg,var(--panel),#131824);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 8px 24px #0003}
+h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:6px}label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;background:#0f1420;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+button{border:0;border-radius:11px;padding:11px 14px;font-weight:700;background:var(--cyan);color:#071217;font-size:14px}
+button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+button.warn{background:#4a2930;color:#ffd9dd}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.note{font-size:12px;color:var(--muted);line-height:1.45}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--cyan);font-size:11px}
+.scene{background:#111722;border:1px solid var(--line);border-radius:12px;padding:11px;margin:9px 0;display:grid;gap:8px}
+.scenehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.scenehead strong{font-size:13px}
+.scenegrid{display:grid;grid-template-columns:100px 1fr;gap:8px}
+.preview{background:#07090e;border:1px solid #343b4c;border-radius:13px;aspect-ratio:9/16;max-height:330px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden;width:min(100%,190px)}
+.preview:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#21374b,#11131c 55%,#382c26);opacity:.8}
+.previewinner{position:relative;text-shadow:0 2px 8px #000;font-weight:900;font-size:22px;line-height:1.2}
+.previewinner span{color:var(--gold)}
+.meter{height:7px;background:#30394b;border-radius:10px;overflow:hidden}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green))}
+footer{text-align:center;color:#7f8ba0;font-size:11px;padding:4px 15px 22px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.scenegrid{grid-template-columns:1fr}.scenehead{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="pill">PROTOTİP · SÜRÜM 0.1</div>
+  <h1>AI Video Studio</h1>
+  <div class="sub">Senaryo • Sahne planı • Seslendirme hazırlığı • Animasyonlu altyazı taslağı</div>
+</header>
+<main>
+<section class="card">
+<h2>01 / Proje ayarları</h2>
+<div class="grid">
+ <div class="field"><label>Video başlığı</label><input id="title" value="Kayıp Medeniyetlerin Gizemi"></div>
+ <div class="field"><label>Video konusu</label><input id="topic" placeholder="Videonun konusunu yaz"></div>
+ <div class="field"><label>Hedef süre</label><select id="duration"><option value="1">1 dakika · test</option><option value="3">3 dakika</option><option value="5">5 dakika</option><option value="10" selected>10 dakika</option></select></div>
+ <div class="field"><label>Görsel tarzı</label><select id="style"><option value="mixed">Konuya göre gerçekçi + 3D</option><option value="realistic">Sinematik gerçekçi</option><option value="3d">3D animasyon</option></select></div>
+ <div class="field"><label>Video dili</label><select id="language"><option>Türkçe</option><option>English</option></select></div>
+ <div class="field"><label>Üretim kontrolü</label><select id="control"><option value="both">Otomatik taslak + manuel düzenleme</option><option value="auto">Otomatik</option><option value="manual">Manuel</option></select></div>
+</div>
+<div class="actions"><button id="planBtn">Sahne planı oluştur</button><button class="secondary" id="saveBtn">Projeyi JSON kaydet</button><button class="secondary" id="loadBtn">Proje JSON yükle</button><input id="fileInput" type="file" accept="application/json" hidden></div>
+<p class="note">Bu ilk sürüm bir mobil proje editörüdür. Henüz çevrimiçi yapay zekâ modeli çağırmaz veya MP4 render etmez; içeriklerini düzenleyip proje dosyası olarak saklamanı sağlar.</p>
+</section>
+<section class="card">
+<h2>02 / Anlatım metni</h2>
+<textarea id="script" placeholder="Anlatıcının okuyacağı metni buraya yaz..."></textarea>
+<div class="actions"><button class="secondary" id="countBtn">Kelime ve süre tahmini</button><span class="note" id="countInfo">Tahmini anlatım süresi burada görünecek.</span></div>
+</section>
+<section class="card">
+<div class="scenehead"><h2>03 / Sahne düzenleyici</h2><span class="pill" id="sceneCount">0 SAHNE</span></div>
+<div id="scenes"><p class="note">Önce sahne planı oluştur veya yeni sahne ekle.</p></div>
+<div class="actions"><button class="secondary" id="addScene">+ Sahne ekle</button></div>
+</section>
+<section class="card">
+<h2>04 / Altyazı görünümü</h2>
+<div class="grid">
+ <div class="field"><label>Altyazı stili</label><select id="captionStyle"><option value="gold">Beyaz + altın vurgu</option><option value="cyan">Beyaz + turkuaz vurgu</option><option value="white">Beyaz sade</option></select></div>
+ <div class="field"><label>Örnek altyazı</label><input id="captionText" value="TARİHİN SAKLADIĞI SIR"></div>
+</div>
+<div class="preview"><div class="previewinner" id="captionPreview">TARİHİN <span>SAKLADIĞI SIR</span></div></div>
+<p class="note">Bu yalnızca stil önizlemesidir. Gerçek kelime senkronizasyonu ses dosyası ve zaman damgaları bağlandığında eklenecek.</p>
+</section>
+<section class="card">
+<h2>05 / Üretim aşamaları</h2>
+<div class="note">İlk prototipte proje hazırlığı ve sahne planı çalışır. Sonraki sürümlerde seslendirme, görsel üretimi, hareketlendirme ve MP4 birleştirme modülleri bağlanacak.</div>
+<div style="display:grid;gap:8px;margin-top:12px">
+<div><div class="scenehead"><span>Senaryo ve sahne planı</span><span class="pill">HAZIR</span></div><div class="meter"><i style="width:100%"></i></div></div>
+<div><div class="scenehead"><span>Seslendirme üretimi</span><span class="pill">SONRAKİ SÜRÜM</span></div><div class="meter"><i></i></div></div>
+<div><div class="scenehead"><span>Görsel / animasyon üretimi</span><span class="pill">SONRAKİ SÜRÜM</span></div><div class="meter"><i></i></div></div>
+<div><div class="scenehead"><span>Altyazı zamanlama + MP4</span><span class="pill">SONRAKİ SÜRÜM</span></div><div class="meter"><i></i></div></div>
+</div>
+</section>
+</main>
+<footer>AI Video Studio · Mobil prototip · Proje verileri cihazındaki tarayıcıda işlenir.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let scenes=[];
+function renderScenes(){
+ $('sceneCount').textContent=scenes.length+' SAHNE';
+ const host=$('scenes'); host.innerHTML='';
+ if(!scenes.length){host.innerHTML='<p class="note">Henüz sahne yok.</p>';return;}
+ scenes.forEach((s,i)=>{
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<div class="scenehead"><strong>SAHNE ${i+1}</strong><button class="warn" data-del="${i}" style="padding:6px 9px;font-size:11px">Sil</button></div>
+  <div class="scenegrid"><div class="field"><label>Süre (sn)</label><input type="number" min="3" max="120" data-key="seconds" data-i="${i}" value="${s.seconds}"></div><div class="field"><label>Sahne başlığı</label><input data-key="name" data-i="${i}" value="${escapeHtml(s.name)}"></div></div>
+  <div class="field"><label>Görsel / animasyon tarifi</label><textarea data-key="visual" data-i="${i}" style="min-height:65px">${escapeHtml(s.visual)}</textarea></div>
+  <div class="field"><label>Bu sahnenin seslendirme metni</label><textarea data-key="narration" data-i="${i}" style="min-height:65px">${escapeHtml(s.narration)}</textarea></div>`;
+  host.appendChild(el);
+ });
+ host.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{scenes.splice(+b.dataset.del,1);renderScenes()});
+ host.querySelectorAll('[data-key]').forEach(inp=>inp.onchange=()=>{scenes[+inp.dataset.i][inp.dataset.key]=inp.type==='number'?Math.max(3,+inp.value||3):inp.value});
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addScene(name='Yeni sahne',seconds=30){scenes.push({name,seconds,visual:'Görselde ne görülmeli? Kamera hareketi ve atmosferi tarif et.',narration:''});renderScenes();}
+$('addScene').onclick=()=>addScene();
+$('planBtn').onclick=()=>{
+ const mins=+$('duration').value, count=mins===1?4:mins*3;
+ const topic=$('topic').value.trim()||$('title').value;
+ const names=['Açılış ve merak uyandırma','Konuya giriş','Arka plan ve bağlam','İlk önemli gelişme','Detayların keşfi','Dönüm noktası','İkinci önemli gelişme','Şaşırtıcı ayrıntı','Sonuçların açıklanması','Genel değerlendirme','Bugüne etkisi','Kapanış'];
+ scenes=Array.from({length:count},(_,i)=>({name:names[i%names.length],seconds:Math.round(mins*60/count),visual:`${topic} hakkında ${names[i%names.length].toLowerCase()} sahnesi. Görsel tarz: ${$('style').value}. Kamera hareketini ve atmosferi ayrıca tarif et.`,narration:''}));
+ renderScenes();
+ $('script').value=`[${topic}]\n\nBu bölümün anlatım metnini buraya yaz. Her sahnenin seslendirme metnini ilgili sahne alanına da ekleyebilirsin.`;
+};
+$('countBtn').onclick=()=>{const words=$('script').value.trim().split(/\s+/).filter(Boolean).length;const sec=Math.round(words/2.3*60);$('countInfo').textContent=`${words} kelime · yaklaşık ${Math.floor(sec/60)} dk ${sec%60} sn (ortalama 138 kelime/dk)`};
+$('captionText').oninput=()=>{const words=$('captionText').value.trim().split(/\s+/);const mid=Math.max(1,Math.ceil(words.length/2));$('captionPreview').innerHTML=escapeHtml(words.slice(0,mid).join(' '))+' <span>'+escapeHtml(words.slice(mid).join(' '))+'</span>'};
+$('captionStyle').onchange=()=>{$('captionPreview').querySelector('span')?.style.setProperty('color',$('captionStyle').value==='cyan'?'#70d9e8':$('captionStyle').value==='white'?'#fff':'#f2c66d')};
+function project(){return {app:'AI Video Studio',version:'0.1',title:$('title').value,topic:$('topic').value,durationMinutes:+$('duration').value,style:$('style').value,language:$('language').value,control:$('control').value,script:$('script').value,captionStyle:$('captionStyle').value,scenes};}
+$('saveBtn').onclick=()=>{const blob=new Blob([JSON.stringify(project(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-video-studio-project.json';a.click();URL.revokeObjectURL(a.href)};
+$('loadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());$('title').value=p.title||'';$('topic').value=p.topic||'';$('duration').value=p.durationMinutes||10;$('style').value=p.style||'mixed';$('language').value=p.language||'Türkçe';$('control').value=p.control||'both';$('script').value=p.script||'';$('captionStyle').value=p.captionStyle||'gold';scenes=Array.isArray(p.scenes)?p.scenes:[];renderScenes();alert('Proje yüklendi.')}catch(err){alert('Dosya okunamadı. Geçerli proje JSON dosyası seç.')}e.target.value=''};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

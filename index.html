@@ -24,70 +24,101 @@ button.warn{background:#4a2930;color:#ffd9dd}.actions{display:flex;flex-wrap:wra
 .scenegrid{display:grid;grid-template-columns:100px 1fr;gap:8px}
 .preview{background:#07090e;border:1px solid #343b4c;border-radius:13px;aspect-ratio:9/16;max-height:330px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden;width:min(100%,190px)}
 .preview:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#21374b,#11131c 55%,#382c26);opacity:.8}
-.previewinner{position:relative;text-shadow:0 2px 8px #000;font-weight:900;font-size:22px;line-height:1.2}
-.previewinner span{color:var(--gold)}
+.previewinner{position:relative;text-shadow:0 2px 8px #000;font-weight:900;font-size:22px;line-height:1.2}.previewinner span{color:var(--gold)}
 .meter{height:7px;background:#30394b;border-radius:10px;overflow:hidden}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green))}
 footer{text-align:center;color:#7f8ba0;font-size:11px;padding:4px 15px 22px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.scenegrid{grid-template-columns:1fr}.scenehead{align-items:flex-start}}
+.character-layout{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:14px;align-items:start}
+.avatar{width:100%;aspect-ratio:3/4;max-height:250px;border:1px dashed #526078;border-radius:13px;background:#0f1420;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);text-align:center;padding:10px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.checkline{display:flex;align-items:center;gap:9px;color:var(--txt);font-size:13px;margin-top:10px}.checkline input{width:auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.scenegrid{grid-template-columns:1fr}.scenehead{align-items:flex-start}.character-layout{grid-template-columns:1fr}.avatar{max-width:190px;margin:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div class="pill">PROTOTİP · SÜRÜM 0.1</div>
-  <h1>AI Video Studio</h1>
-  <div class="sub">Senaryo • Sahne planı • Seslendirme hazırlığı • Animasyonlu altyazı taslağı</div>
+<div class="pill">PROTOTİP · SÜRÜM 0.2</div>
+<h1>AI Video Studio</h1>
+<div class="sub">Senaryo • Karakter stüdyosu • Sahne planı • Seslendirme hazırlığı</div>
 </header>
 <main>
 <section class="card">
 <h2>01 / Proje ayarları</h2>
 <div class="grid">
- <div class="field"><label>Video başlığı</label><input id="title" value="Kayıp Medeniyetlerin Gizemi"></div>
- <div class="field"><label>Video konusu</label><input id="topic" placeholder="Videonun konusunu yaz"></div>
- <div class="field"><label>Hedef süre</label><select id="duration"><option value="1">1 dakika · test</option><option value="3">3 dakika</option><option value="5">5 dakika</option><option value="10" selected>10 dakika</option></select></div>
- <div class="field"><label>Görsel tarzı</label><select id="style"><option value="mixed">Konuya göre gerçekçi + 3D</option><option value="realistic">Sinematik gerçekçi</option><option value="3d">3D animasyon</option></select></div>
- <div class="field"><label>Video dili</label><select id="language"><option>Türkçe</option><option>English</option></select></div>
- <div class="field"><label>Üretim kontrolü</label><select id="control"><option value="both">Otomatik taslak + manuel düzenleme</option><option value="auto">Otomatik</option><option value="manual">Manuel</option></select></div>
+<div class="field"><label>Video başlığı</label><input id="title" value="Kayıp Medeniyetlerin Gizemi"></div>
+<div class="field"><label>Video konusu</label><input id="topic" placeholder="Videonun konusunu yaz"></div>
+<div class="field"><label>Hedef süre</label><select id="duration"><option value="1">1 dakika · test</option><option value="3">3 dakika</option><option value="5">5 dakika</option><option value="10" selected>10 dakika</option></select></div>
+<div class="field"><label>Görsel tarzı</label><select id="style"><option value="mixed">Konuya göre gerçekçi + 3D</option><option value="realistic">Sinematik gerçekçi</option><option value="3d">3D animasyon</option></select></div>
+<div class="field"><label>Video dili</label><select id="language"><option>Türkçe</option><option>English</option></select></div>
+<div class="field"><label>Üretim kontrolü</label><select id="control"><option value="both">Otomatik taslak + manuel düzenleme</option><option value="auto">Otomatik</option><option value="manual">Manuel</option></select></div>
 </div>
 <div class="actions"><button id="planBtn">Sahne planı oluştur</button><button class="secondary" id="saveBtn">Projeyi JSON kaydet</button><button class="secondary" id="loadBtn">Proje JSON yükle</button><input id="fileInput" type="file" accept="application/json" hidden></div>
-<p class="note">Bu ilk sürüm bir mobil proje editörüdür. Henüz çevrimiçi yapay zekâ modeli çağırmaz veya MP4 render etmez; içeriklerini düzenleyip proje dosyası olarak saklamanı sağlar.</p>
+<p class="note">Bu sürüm proje hazırlığı ve karakter profili oluşturur. Henüz çevrimiçi yapay zekâ modeli çağırmaz, görsel/ses üretmez veya MP4 render etmez.</p>
 </section>
+
 <section class="card">
-<h2>02 / Anlatım metni</h2>
+<h2>02 / Kişisel karakter stüdyosu</h2>
+<p class="note">Kendinin veya kullanma iznin olan bir kişinin fotoğrafını referans olarak ekle. Fotoğraf bu tarayıcıda önizlenir; otomatik yüz tanıma yapılmaz ve hiçbir sunucuya gönderilmez.</p>
+<div class="character-layout">
+<div>
+<div class="avatar" id="avatarPreview">Henüz fotoğraf seçilmedi</div>
+<div class="actions"><button class="secondary" id="photoBtn">Fotoğraf seç</button><button class="secondary" id="removePhotoBtn">Fotoğrafı kaldır</button><input id="photoInput" type="file" accept="image/*" hidden></div>
+</div>
+<div class="grid">
+<div class="field"><label>Karakter adı</label><input id="charName" placeholder="Örn. Habip"></div>
+<div class="field"><label>Hikâyedeki rolü</label><input id="charRole" placeholder="Ana karakter, anlatıcı..."></div>
+<div class="field"><label>Yüz / saç / ayırt edici özellikler</label><textarea id="charFeatures" placeholder="Fotoğraftaki görünümü tarif et; örn. saç şekli, sakal, gözlük..."></textarea></div>
+<div class="field"><label>Sabit kıyafet</label><textarea id="charClothes" placeholder="Örn. siyah deri ceket, koyu pantolon..."></textarea></div>
+<div class="field"><label>Ses profili açıklaması</label><textarea id="charVoice" placeholder="Örn. sakin, tok, yavaş konuşan Türkçe erkek sesi. Bu yalnızca nottur; ses üretilmez."></textarea></div>
+<div class="field"><label>Karakterin diğer notları</label><textarea id="charNotes" placeholder="Boy, aksesuar, kişilik, davranış biçimi..."></textarea></div>
+</div>
+</div>
+<label class="checkline"><input id="identityLock" type="checkbox" checked> Karakter görünümünü tüm sahnelerde sabit tut (üretim entegrasyonu geldiğinde referans olarak kullanılacak)</label>
+<label class="checkline"><input id="outfitLock" type="checkbox" checked> Kıyafeti tüm sahnelerde sabit tut</label>
+<div class="actions"><button id="saveCharacterBtn">Karakter profilini kaydet</button><button class="secondary" id="clearCharacterBtn">Karakter alanlarını temizle</button></div>
+<p class="note" id="characterStatus">Karakter profili henüz kaydedilmedi.</p>
+</section>
+
+<section class="card">
+<h2>03 / Anlatım metni</h2>
 <textarea id="script" placeholder="Anlatıcının okuyacağı metni buraya yaz..."></textarea>
 <div class="actions"><button class="secondary" id="countBtn">Kelime ve süre tahmini</button><span class="note" id="countInfo">Tahmini anlatım süresi burada görünecek.</span></div>
 </section>
 <section class="card">
-<div class="scenehead"><h2>03 / Sahne düzenleyici</h2><span class="pill" id="sceneCount">0 SAHNE</span></div>
+<div class="scenehead"><h2>04 / Sahne düzenleyici</h2><span class="pill" id="sceneCount">0 SAHNE</span></div>
 <div id="scenes"><p class="note">Önce sahne planı oluştur veya yeni sahne ekle.</p></div>
 <div class="actions"><button class="secondary" id="addScene">+ Sahne ekle</button></div>
 </section>
 <section class="card">
-<h2>04 / Altyazı görünümü</h2>
+<h2>05 / Altyazı görünümü</h2>
 <div class="grid">
- <div class="field"><label>Altyazı stili</label><select id="captionStyle"><option value="gold">Beyaz + altın vurgu</option><option value="cyan">Beyaz + turkuaz vurgu</option><option value="white">Beyaz sade</option></select></div>
- <div class="field"><label>Örnek altyazı</label><input id="captionText" value="TARİHİN SAKLADIĞI SIR"></div>
+<div class="field"><label>Altyazı stili</label><select id="captionStyle"><option value="gold">Beyaz + altın vurgu</option><option value="cyan">Beyaz + turkuaz vurgu</option><option value="white">Beyaz sade</option></select></div>
+<div class="field"><label>Örnek altyazı</label><input id="captionText" value="TARİHİN SAKLADIĞI SIR"></div>
 </div>
 <div class="preview"><div class="previewinner" id="captionPreview">TARİHİN <span>SAKLADIĞI SIR</span></div></div>
 <p class="note">Bu yalnızca stil önizlemesidir. Gerçek kelime senkronizasyonu ses dosyası ve zaman damgaları bağlandığında eklenecek.</p>
 </section>
 <section class="card">
-<h2>05 / Üretim aşamaları</h2>
-<div class="note">İlk prototipte proje hazırlığı ve sahne planı çalışır. Sonraki sürümlerde seslendirme, görsel üretimi, hareketlendirme ve MP4 birleştirme modülleri bağlanacak.</div>
+<h2>06 / Üretim aşamaları</h2>
+<div class="note">Proje hazırlığı, karakter profili ve sahne düzenleme çalışır. Yapay zekâ ile görsel/ses üretimi, hareketlendirme ve MP4 birleştirme sonraki entegrasyon aşamalarıdır.</div>
 <div style="display:grid;gap:8px;margin-top:12px">
 <div><div class="scenehead"><span>Senaryo ve sahne planı</span><span class="pill">HAZIR</span></div><div class="meter"><i style="width:100%"></i></div></div>
+<div><div class="scenehead"><span>Karakter profili</span><span class="pill" id="characterStage">HAZIRLANABİLİR</span></div><div class="meter"><i id="characterMeter"></i></div></div>
 <div><div class="scenehead"><span>Seslendirme üretimi</span><span class="pill">SONRAKİ SÜRÜM</span></div><div class="meter"><i></i></div></div>
 <div><div class="scenehead"><span>Görsel / animasyon üretimi</span><span class="pill">SONRAKİ SÜRÜM</span></div><div class="meter"><i></i></div></div>
 <div><div class="scenehead"><span>Altyazı zamanlama + MP4</span><span class="pill">SONRAKİ SÜRÜM</span></div><div class="meter"><i></i></div></div>
 </div>
 </section>
 </main>
-<footer>AI Video Studio · Mobil prototip · Proje verileri cihazındaki tarayıcıda işlenir.</footer>
+<footer>AI Video Studio · Mobil prototip · Fotoğraf referansı cihazında işlenir.</footer>
 <script>
 const $=id=>document.getElementById(id);
 let scenes=[];
+let characterPhotoData='';
+let characterSaved=false;
+
 function renderScenes(){
  $('sceneCount').textContent=scenes.length+' SAHNE';
- const host=$('scenes'); host.innerHTML='';
+ const host=$('scenes');host.innerHTML='';
  if(!scenes.length){host.innerHTML='<p class="note">Henüz sahne yok.</p>';return;}
  scenes.forEach((s,i)=>{
   const el=document.createElement('div');el.className='scene';
@@ -104,20 +135,76 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function addScene(name='Yeni sahne',seconds=30){scenes.push({name,seconds,visual:'Görselde ne görülmeli? Kamera hareketi ve atmosferi tarif et.',narration:''});renderScenes();}
 $('addScene').onclick=()=>addScene();
 $('planBtn').onclick=()=>{
- const mins=+$('duration').value, count=mins===1?4:mins*3;
+ const mins=+$('duration').value,count=mins===1?4:mins*3;
  const topic=$('topic').value.trim()||$('title').value;
  const names=['Açılış ve merak uyandırma','Konuya giriş','Arka plan ve bağlam','İlk önemli gelişme','Detayların keşfi','Dönüm noktası','İkinci önemli gelişme','Şaşırtıcı ayrıntı','Sonuçların açıklanması','Genel değerlendirme','Bugüne etkisi','Kapanış'];
- scenes=Array.from({length:count},(_,i)=>({name:names[i%names.length],seconds:Math.round(mins*60/count),visual:`${topic} hakkında ${names[i%names.length].toLowerCase()} sahnesi. Görsel tarz: ${$('style').value}. Kamera hareketini ve atmosferi ayrıca tarif et.`,narration:''}));
+ scenes=Array.from({length:count},(_,i)=>({name:names[i%names.length],seconds:Math.round(mins*60/count),visual:`${topic} hakkında ${names[i%names.length].toLowerCase()} sahnesi. Görsel tarz: ${$('style').value}. ${$('identityLock').checked&&$('charName').value.trim()?'Ana karakter: '+$('charName').value.trim()+'. Karakterin yüzünü ve fiziksel özelliklerini referans fotoğrafla aynı tut. ':''}${$('outfitLock').checked&&$('charClothes').value.trim()?'Sabit kıyafet: '+$('charClothes').value.trim()+'. ':''}Kamera hareketini ve atmosferi ayrıca tarif et.`,narration:''}));
  renderScenes();
  $('script').value=`[${topic}]\n\nBu bölümün anlatım metnini buraya yaz. Her sahnenin seslendirme metnini ilgili sahne alanına da ekleyebilirsin.`;
 };
-$('countBtn').onclick=()=>{const words=$('script').value.trim().split(/\s+/).filter(Boolean).length;const sec=Math.round(words/2.3*60);$('countInfo').textContent=`${words} kelime · yaklaşık ${Math.floor(sec/60)} dk ${sec%60} sn (ortalama 138 kelime/dk)`};
-$('captionText').oninput=()=>{const words=$('captionText').value.trim().split(/\s+/);const mid=Math.max(1,Math.ceil(words.length/2));$('captionPreview').innerHTML=escapeHtml(words.slice(0,mid).join(' '))+' <span>'+escapeHtml(words.slice(mid).join(' '))+'</span>'};
+$('countBtn').onclick=()=>{
+ const words=$('script').value.trim().split(/\s+/).filter(Boolean).length;
+ const sec=Math.round(words/138*60);
+ $('countInfo').textContent=`${words} kelime · yaklaşık ${Math.floor(sec/60)} dk ${sec%60} sn (ortalama 138 kelime/dk)`;
+};
+$('captionText').oninput=()=>{
+ const words=$('captionText').value.trim().split(/\s+/),mid=Math.max(1,Math.ceil(words.length/2));
+ $('captionPreview').innerHTML=escapeHtml(words.slice(0,mid).join(' '))+' <span>'+escapeHtml(words.slice(mid).join(' '))+'</span>';
+};
 $('captionStyle').onchange=()=>{$('captionPreview').querySelector('span')?.style.setProperty('color',$('captionStyle').value==='cyan'?'#70d9e8':$('captionStyle').value==='white'?'#fff':'#f2c66d')};
-function project(){return {app:'AI Video Studio',version:'0.1',title:$('title').value,topic:$('topic').value,durationMinutes:+$('duration').value,style:$('style').value,language:$('language').value,control:$('control').value,script:$('script').value,captionStyle:$('captionStyle').value,scenes};}
-$('saveBtn').onclick=()=>{const blob=new Blob([JSON.stringify(project(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-video-studio-project.json';a.click();URL.revokeObjectURL(a.href)};
+
+$('photoBtn').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){alert('Lütfen bir resim dosyası seç.');return;}
+ if(f.size>8*1024*1024){alert('Fotoğraf en fazla 8 MB olmalı.');e.target.value='';return;}
+ const reader=new FileReader();
+ reader.onload=()=>{characterPhotoData=String(reader.result);showPhoto();characterSaved=false;$('characterStatus').textContent='Fotoğraf eklendi. Profilini kaydet.';};
+ reader.readAsDataURL(f);
+};
+function showPhoto(){
+ const box=$('avatarPreview');box.innerHTML='';
+ if(characterPhotoData){const img=document.createElement('img');img.src=characterPhotoData;img.alt='Karakter referans fotoğrafı';box.appendChild(img);}
+ else box.textContent='Henüz fotoğraf seçilmedi';
+}
+$('removePhotoBtn').onclick=()=>{characterPhotoData='';$('photoInput').value='';showPhoto();characterSaved=false;$('characterStatus').textContent='Fotoğraf kaldırıldı.';};
+function getCharacter(){return {name:$('charName').value,role:$('charRole').value,features:$('charFeatures').value,clothes:$('charClothes').value,voice:$('charVoice').value,notes:$('charNotes').value,identityLock:$('identityLock').checked,outfitLock:$('outfitLock').checked,photoData:characterPhotoData};}
+function setCharacter(c={}){
+ $('charName').value=c.name||'';$('charRole').value=c.role||'';$('charFeatures').value=c.features||'';$('charClothes').value=c.clothes||'';$('charVoice').value=c.voice||'';$('charNotes').value=c.notes||'';
+ $('identityLock').checked=c.identityLock!==false;$('outfitLock').checked=c.outfitLock!==false;
+ characterPhotoData=c.photoData||'';showPhoto();characterSaved=false;updateCharacterStatus();
+}
+function updateCharacterStatus(){
+ const ready=!!($('charName').value.trim()||characterPhotoData);
+ $('characterStage').textContent=characterSaved?'PROFİL KAYITLI':'HAZIRLANABİLİR';
+ $('characterMeter').style.width=characterSaved?'100%':ready?'35%':'0%';
+}
+$('saveCharacterBtn').onclick=()=>{
+ const c=getCharacter();
+ if(!c.name.trim()&&!c.photoData){alert('Önce karakter adı gir veya fotoğraf ekle.');return;}
+ characterSaved=true;updateCharacterStatus();
+ $('characterStatus').textContent='Karakter profili bu proje için hazır. JSON kaydet ile fotoğraf ve profil proje dosyasına da eklenir.';
+};
+$('clearCharacterBtn').onclick=()=>{
+ if(!confirm('Karakter bilgileri temizlensin mi?'))return;
+ setCharacter({});
+ $('characterStatus').textContent='Karakter alanları temizlendi.';
+};
+function project(){return {app:'AI Video Studio',version:'0.2',title:$('title').value,topic:$('topic').value,durationMinutes:+$('duration').value,style:$('style').value,language:$('language').value,control:$('control').value,script:$('script').value,captionStyle:$('captionStyle').value,character:getCharacter(),scenes};}
+$('saveBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify(project(),null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-video-studio-project.json';a.click();URL.revokeObjectURL(a.href);
+};
 $('loadBtn').onclick=()=>$('fileInput').click();
-$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());$('title').value=p.title||'';$('topic').value=p.topic||'';$('duration').value=p.durationMinutes||10;$('style').value=p.style||'mixed';$('language').value=p.language||'Türkçe';$('control').value=p.control||'both';$('script').value=p.script||'';$('captionStyle').value=p.captionStyle||'gold';scenes=Array.isArray(p.scenes)?p.scenes:[];renderScenes();alert('Proje yüklendi.')}catch(err){alert('Dosya okunamadı. Geçerli proje JSON dosyası seç.')}e.target.value=''};
+$('fileInput').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const p=JSON.parse(await f.text());
+  $('title').value=p.title||'';$('topic').value=p.topic||'';$('duration').value=p.durationMinutes||10;$('style').value=p.style||'mixed';$('language').value=p.language||'Türkçe';$('control').value=p.control||'both';$('script').value=p.script||'';$('captionStyle').value=p.captionStyle||'gold';
+  setCharacter(p.character||{});scenes=Array.isArray(p.scenes)?p.scenes:[];renderScenes();alert('Proje yüklendi.');
+ }catch(err){alert('Dosya okunamadı. Geçerli proje JSON dosyası seç.');}
+ e.target.value='';
+};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
